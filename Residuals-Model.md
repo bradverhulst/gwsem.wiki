@@ -1,3 +1,7 @@
+The Residuals Model
+
+NOTE: THIS PAGE IS UNDER HEAVY REVISION AND THE INFORMATION MAY BE SEVERELY OUT OF DATE.
+
 The next SEM included in the GW-SEM package is the residuals model. The Figure on the right presents a schematic representation of the residuals model, which has very similar parameters to the one factor model presented above. Importantly, the same identification requirements are the same as the one factor GW-SEM model above. The notable difference is that the individual items are regressed on each SNP (γk). The residuals model allows researchers to regress a SNP on the residuals of the items that contribute to a latent factor. It is also possible to fit the residuals model so that the latent factor and a subset of the items are regressed on the SNPs. If you do this, in order to identify the SEM it is only possible to regress a subset of the items and the latent factor on the SNP or the model will not be identified. The model is still identified if all of the item residuals are regressed on the SNPs, but the latent factor is not. The syntax to fit the residuals model is:
 
 snpCovs( FacModelData, vars, controls, SNPdata, output, zeroOne, runs, inc, start )
