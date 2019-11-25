@@ -16,7 +16,7 @@ Before running any sort of analysis in GW-SEM, users should have a general under
 
 The GW-SEM workflow is split up into two separate functions.  The first function specifies the model and the second function runs the GWAS analysis.
 
-The **buildOneFac** function can be used to easily specify the one-factor model. In essence, users declare which items load on the latent variable, and which variable should be treated as covariates. The syntax of the **buildOneFac** model is presented below:
+The **buildOneFac** function can be used to easily specify the one-factor model. In essence, users declare which items load on the latent variable and which variable should be treated as covariates, and GW-SEM will build a one-factor model that will be used to conduct a GWAS. The syntax of the **buildOneFac** model is presented below:
 
 buildOneFac(phenoData, itemNames, covariates=NULL, ..., fitfun = c("WLS","ML"), minMAF=0.01, modelType=c('RAM','LISREL'))
 
@@ -33,14 +33,17 @@ buildOneFac(phenoData, itemNames, covariates=NULL, ..., fitfun = c("WLS","ML"), 
 **modelType**: GW-SEM models can be specified using either 'RAM' or 'LISREL' algebras.  The use of these two interrelated algebraic formulations of SEM specifications provides additional structure to the model specification, reduces unintentional specification errors, and standardizes the model for the GWAS.
 
 ### Running the GWAS
-To run the GWAS, use the **GWAS** function.
+The **GWAS** function takes the model that was created by  **buildOneFac** (or the other prebuilt GW-SEM functions) and conducts a GWAS.  To run the GWAS, use the **GWAS** function. The syntax of the **GWAS** model is presented below:
 
 GWAS(model, snpData, SNP=NULL, out="out.log")
 
-**model**
-**snpData**
-**SNP** =NULL
-**out**="out.log"
+**model**: an OpenMx model, specified using RAM or LISREL notation.  The model argument is designed to take the output from e.g. **buildOneFac** (or the other prebuilt GW-SEM functions), but advanced users can specify their own arbitrary OpenMx Model.
+
+**snpData**: a pathway to a file containing GWAS data.  The data can be in a variety of forms, such as standard PLINK format (bed/bim/fam), PLINK2 format (pgen/pvar/psam), Oxford format (bgen/sample), or CSV format (csv format in much slower due to the lack of compression for non-binary files).
+
+**SNP** : a numerical range that specifies the number of SNPs to be evaluated from the **snpData** file. This argument can be used to evaluate a subset of snps for model testing. e.g. 1:10 will run the first 10 snps to make sure that the model is functioning the way the users intends, that the files exist pathways are correct. This option is also very useful to specify a range of snps to be evaluated that is smaller than the complete file.  For example, users may wish to run several discrete batches of analyses for chromosome 1, by running 1:10000, 100001:200000, etc.  This prevents users from constructing numerous snap files for each chromosome. The default value of the **SNP** argument is NULL, which will run all snps in the file.
+
+**out** : a file name or pathway where the output from the analysis will be saved. The default pathway is "out.log", which will save the file in the working directory. Users should take caution when specifying the output file name so that the output from different analyses/chromosomes do not overwrite existing files.
 
 ***
 ## Demonstration
