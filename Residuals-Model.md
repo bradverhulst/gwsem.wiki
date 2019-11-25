@@ -46,4 +46,5 @@ A script to run all of the analyses for the residuals model can be found here.
 
 
 ***
-![](https://github.com/bradverhulst/gwsem/wiki/Residuals-Model/_edit)
+![A schematic depiction of the Residuals Model](https://github.com/bradverhulst/gwsem/blob/master/exampleFigs/resid.jpg)
+
