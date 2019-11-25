@@ -1,4 +1,4 @@
-The Residuals Model
+#The Residuals Model
 
 NOTE: THIS PAGE IS UNDER HEAVY REVISION AND THE INFORMATION MAY BE SEVERELY OUT OF DATE.
 
@@ -39,4 +39,11 @@ Finally, it is possible to construct a QQ plot of the test statistics. Because f
 
 For the current example, there is no serious inflation of the test statistics relative to what would be expected under the null hypothesis.
 
+
+
 A script to run all of the analyses for the residuals model can be found here.
+
+
+
+***
+![A schematic depiction of the Residuals Model](https://github.com/bradverhulst/gwsem/wiki/Residuals-Model/_edit)
