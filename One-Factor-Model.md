@@ -47,6 +47,8 @@ GWAS(model, snpData, SNP=NULL, out="out.log")
 
 ***
 ## Demonstration
+![Schematic Depiction of the One-Factor GWAS Model](https://github.com/bradverhulst/gwsem/blob/master/exampleFigs/singleFactor.jpg)
+
 
 To demonstrate how to use this function, we use simulated data for a one factor model with XXX observations and XXX SNPs. A schematic representation of the one factor GW-SEM model is present on the right. In the Figure, the latent factor (F1) causes the observed items (xk). The association between the latent factor and the observed indicators are estimated by the factor loadings (λk). The residual variances (δk) indicate the variance in (xk) that is not shared with the latent factor. The regression of the latent factor on the SNP (for all SNPs in the analysis) is depicted by (βk). It is important to mention that in order for a one factor model to be identified, you will need at least three items, but more items will improve the measurement components of the latent variable. While there are statistical tricks to that can be used to identify latent variables with two indicators, GW-SEM does not incorporate these tricks. The phenotype data and SNP data for the example can be downloaded by clicking here [Phenotype file] [SNP file]. The files should be saved in the same directory. The code to calculate the correlation between the SNPs and the items/covariates is presented below.
 The final step in GW-SEM procedure fits one of the SEMs. To continue the example from above, we use the same data. 
