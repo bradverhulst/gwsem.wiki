@@ -26,11 +26,11 @@ buildOneFac(phenoData, itemNames, covariates=NULL, ..., fitfun = c("WLS","ML"), 
 
 **covariates**: a character list of covariates that the latent variable will be regressed upon.  The default vaule is **NULL**, but this is really a silly value as typically analysts will include e.g. age, sex, and ancestry principle components in the analysis.
 
-**fitfun**:   = c("WLS","ML")
+**fitfun**:  The **fitfun** argument specifies which fit function should be used in evaluating the GWAS model. Users may choose between the relatively rapid "WLS", or the slower but asymptotically optimal "ML". In many cases the the differences between the fit functions is trivial and the faster "WLS" option should be used, but in some situations the differences can be quite meaningful (such as when data are Missing at Random - MAR).
 
-**minMAF** =0.01
+**minMAF**: The minimum valid minor allele frequency (MAF).  Large differences between the variances of two variables in the same model can cause optimization failures that invalidate the model.  Further, very small minor allele frequencies are more affected by outliers or influential observations.  Accordingly, users can specify the minimum allowable MAF. The default value is MAF > .01.  Users may also wish to filter out small MAF alleles from their genotype files in other software programs, such as PLINK.
 
-**modelType** =c('RAM','LISREL')
+**modelType**: GW-SEM models can be specified using either 'RAM' or 'LISREL' algebras.  The use of these two interrelated algebraic formulations of SEM specifications provides additional structure to the model specification, reduces unintentional specification errors, and standardizes the model for the GWAS.
 
 ### Running the GWAS
 To run the GWAS, use the **GWAS** function.
