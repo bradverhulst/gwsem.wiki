@@ -2,29 +2,31 @@
 
 The One Factor model is the natural extension of most standard genome-wide association study (GWAS) techniques. 
 
-In standard GWAS analyses, a phenotype is iteratively regressed on each single nucleotide polymorphism (SNP) in the users genomic data file (as well as a fixed set of covariate).  The phenotype can be a directly measured variable, and individual's case-control status, or a composite measure (i.e. sum- or factor-score) of multiple responses.  
-
-The One Factor Model in GW-SEM  allows users to regress a latent factor on each SNP (as well as a fixed set of covariate). This allows users to explicitly construct a measurement model (i.e. factor analysis) within the GWAS context.
-
+In standard GWAS analyses, a phenotype is iteratively regressed on each single nucleotide polymorphism (SNP) in the users genomic data file (as well as a fixed set of covariate).  The One Factor Model in GW-SEM  allows users to regress a latent factor on each SNP (as well as a fixed set of covariate). This allows users to explicitly construct a measurement model (i.e. factor analysis) within the GWAS context. This framework allows users to go beyond thinking of phenotypes as directly measured variables or case-control status, opening up a whole array of innovative applications.  
 
 *** 
+
 ## Conducting the Analysis
 
-The GW-SEM workflow is split up into two separate functions.  The first function specifies the model and the second function runs the GWAS analysis.
+Before running any sort of analysis in GW-SEM, users should have a general understanding of the latent traits that they are interested in examining. Specifically, for the one-factor model, the items that load onto the latent variable should be established prior to running the GWAS, or the user risks conducting an analysis that does not test their intended hypothesis.  For example, if the structure of the latent factor differs from the model written in GW-SEM (model misspecification), any conclusions that are drawn from the analysis are questionable.  Alternatively, if there are items that do not load onto the latent factor, this may dilute the GWAS signal.  The best, and most interpretable, results will come from a clearly defined, well specified, phenotypic model. 
+
+***
 
 ### Specifying the Model
 
-To specify the model, it is possible to use the **buildOneFac** function.
+The GW-SEM workflow is split up into two separate functions.  The first function specifies the model and the second function runs the GWAS analysis.
+
+The **buildOneFac** function can be used to easily specify the one-factor model. In essence, users declare which items load on the latent variable, and which variable should be treated as covariates. The syntax of the **buildOneFac** model is presented below:
 
 buildOneFac(phenoData, itemNames, covariates=NULL, ..., fitfun = c("WLS","ML"), minMAF=0.01, modelType=c('RAM','LISREL'))
 
-**phenoData**  
+**phenoData**: the file pathway for the phenotypic data (e.g. "myData.txt" or "phenotype/myData.txt"). This data file can include more variables than those included in the analysis, but GW-SEM will only utilize the items/covariates that are specified.  (The dangers of very large dataset is that they can take a long time to load and can take up space in the R environment.  This should not affect processing speed for the GWAS analysis, but can create headaches for pre-processing).
 
-**itemNames**
+**itemNames**: a character list of the names of the items that load onto the latent variable.  These names must match variable names in the **phenoData** file.
 
-**covariates**  =NULL
+**covariates**: a character list of covariates that the latent variable will be regressed upon.  The default vaule is **NULL**, but this is really a silly value as typically analysts will include e.g. age, sex, and ancestry principle components in the analysis.
 
-**fitfun**  = c("WLS","ML")
+**fitfun**:   = c("WLS","ML")
 
 **minMAF** =0.01
 
