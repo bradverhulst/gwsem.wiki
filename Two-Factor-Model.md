@@ -37,3 +37,6 @@ For the current example, there is no serious inflation of the test statistics re
 
 A script to run all of the analyses for the residuals model can be found here. 
 
+***
+
+![A schematic depiction of the Two-Factor GWAS Model](https://github.com/bradverhulst/gwsem/blob/master/exampleFigs/twoFactor.jpg)
