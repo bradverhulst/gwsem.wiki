@@ -2,14 +2,37 @@
 
 The One Factor model is the natural extension of most standard genome-wide association study (GWAS) techniques. 
 
-In standard GWAS analyses, a phenotype is iteratively regressed on each single nucleotide polymorphism (SNP) in the users genomic data file (as well as a fixed set of covariate).  The One Factor Model in GW-SEM  allows users to regress a latent factor on each SNP (as well as a fixed set of covariate). This allows users to explicitly construct a measurement model (i.e. factor analysis) within the GWAS context. This framework allows users to go beyond thinking of phenotypes as directly measured variables or case-control status, opening up a whole array of innovative applications.  
+In standard GWAS analyses, a phenotype is iteratively regressed on each single nucleotide polymorphism (SNP) in the users genomic data file (as well as a fixed set of covariate).  The One Factor Model in GW-SEM  allows users to regress a latent factor on each SNP (as well as a fixed set of covariate). This allows users to explicitly construct a measurement model (i.e. factor analysis) within the GWAS context. This framework allows users to go beyond thinking of phenotypes as directly measured variables or case-control status, opening up a whole array of innovative applications.  A general schematic depiction of the one factor model is presented in the figure below, but users should keep in mind that the number of items in the analysis and the specific parameterization of the model can be adjusted to suit the a specific research question. 
+
+In the Figure below , the latent factor (F<sub>1</sub>) is the underlying (unmeasured) cause the observed items (x<sub>k</sub>). The association between the latent factor and the observed indicators are estimated by the factor loadings (&lambda;<sub>k</sub>). The residual variances (&delta;<sub>k</sub>) indicate the remaining variance in (x<sub>k</sub>) that is not shared with the latent factor. The regression of the latent factor on the SNP (for all SNPs in the analysis) is depicted by (&beta;<sub>k</sub>). It is important to mention that in order for a one factor model to be identified, you will need at least three items, but more items will improve the measurement components of the latent variable. While there are statistical tricks to that can be used to identify latent variables with two indicators, GW-SEM does not incorporate utilize these tricks. 
+
+***
+## Example
+![Schematic Depiction of the One-Factor GWAS Model](https://github.com/bradverhulst/gwsem/blob/master/exampleFigs/singleFactor.jpg)
+
+
+***
+
+To demonstrate how to use these function, we use simulated data for a one factor GWAS model with 25,000 individuals consisting of 10,000 SNPs, three correlated items and 6 covariates (that are a proxy for age, sex, ancestry principle components or other confounds). The simulated data are loosely based upon the data used in the demonstration of Pritikin et al (under review). In the paper, we examined the association a latent substance use frequency variable that used tobacco, cannabis, and alcohol as indicators.  The latent variable was regressed on each SNP with a minor allele frequency larger than 1%.  As we are not allowed to post the data online, we simulated similar data that we use in this demonstration. All of the data and scripts that we used in this demonstration can be found here (https://github.com/bradverhulst/gwsem/tree/master/gwsemOneFacExample).
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
 
 ***
 
-## Conducting the Analysis
+## Suggestions for Successfully Conducting the Analysis
 
 Before running any sort of analysis in GW-SEM, users should have a general understanding of the latent traits that they are interested in examining. Specifically, for the one-factor model, the items that load onto the latent variable should be established prior to running the GWAS, or the user risks conducting an analysis that does not test their intended hypothesis.  For example, if the structure of the latent factor differs from the model written in GW-SEM (model misspecification), any conclusions that are drawn from the analysis are questionable.  Alternatively, if there are items that do not load onto the latent factor, this may dilute the GWAS signal.  The best, and most interpretable, results will come from a clearly defined, well specified, phenotypic model. 
 
@@ -47,13 +70,4 @@ GWAS(model, snpData, SNP=NULL, out="out.log")
 **SNP** : a numerical range that specifies the number of SNPs to be evaluated from the **snpData** file. This argument can be used to evaluate a subset of snps for model testing. e.g. 1:10 will run the first 10 snps to make sure that the model is functioning the way the users intends, that the files exist pathways are correct. This option is also very useful to specify a range of snps to be evaluated that is smaller than the complete file.  For example, users may wish to run several discrete batches of analyses for chromosome 1, by running 1:10000, 100001:200000, etc.  This prevents users from constructing numerous snap files for each chromosome. The default value of the **SNP** argument is NULL, which will run all snps in the file.
 
 **out** : a file name or pathway where the output from the analysis will be saved. The default pathway is "out.log", which will save the file in the working directory. Users should take caution when specifying the output file name so that the output from different analyses/chromosomes do not overwrite existing files.
-
-***
-## Example
-![Schematic Depiction of the One-Factor GWAS Model](https://github.com/bradverhulst/gwsem/blob/master/exampleFigs/singleFactor.jpg)
-
-
-***
-
-To demonstrate how to use these function, we use simulated data for a one factor GWAS model with 25,000 individuals consisting of 10,000 SNPs, three correlated items and 6 covariates (that are a proxy for age, sex, ancestry principle components or other confounds). A schematic representation of the one factor GW-SEM model is present above. In the Figure, the latent factor (F<sub>1</sub>) causes the observed items (x<sub>k</sub>). The association between the latent factor and the observed indicators are estimated by the factor loadings (&lambda;<sub>k</sub>). The residual variances (&delta;<sub>k</sub>) indicate the remaining variance in (x<sub>k</sub>) that is not shared with the latent factor. The regression of the latent factor on the SNP (for all SNPs in the analysis) is depicted by (&beta;<sub>k</sub>). It is important to mention that in order for a one factor model to be identified, you will need at least three items, but more items will improve the measurement components of the latent variable. While there are statistical tricks to that can be used to identify latent variables with two indicators, GW-SEM does not incorporate utilize these tricks. 
 
