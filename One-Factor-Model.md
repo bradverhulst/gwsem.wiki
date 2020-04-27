@@ -7,12 +7,12 @@ In standard GWAS analyses, a phenotype is iteratively regressed on each single n
 In the Figure below , the latent factor (F<sub>1</sub>) is the underlying (unmeasured) cause the observed items (x<sub>k</sub>). The association between the latent factor and the observed indicators are estimated by the factor loadings (&lambda;<sub>k</sub>). The residual variances (&delta;<sub>k</sub>) indicate the remaining variance in (x<sub>k</sub>) that is not shared with the latent factor. The regression of the latent factor on the SNP (for all SNPs in the analysis) is depicted by (&beta;<sub>k</sub>). It is important to mention that in order for a one factor model to be identified, you will need at least three items, but more items will improve the measurement components of the latent variable. While there are statistical tricks to that can be used to identify latent variables with two indicators, GW-SEM does not incorporate utilize these tricks. 
 
 ***
-## Example
+
 ![Schematic Depiction of the One-Factor GWAS Model](https://github.com/bradverhulst/gwsem/blob/master/exampleFigs/singleFactor.jpg)
 
 
 ***
-
+## Example
 To demonstrate how to use these function, we use simulated data for a one factor GWAS model with 25,000 individuals consisting of 10,000 SNPs, three correlated items and 6 covariates (that are a proxy for age, sex, ancestry principle components or other confounds). The simulated data are loosely based upon the data used in the demonstration of Pritikin et al (under review). In the paper, we examined the association a latent substance use frequency variable that used tobacco, cannabis, and alcohol as indicators.  The latent variable was regressed on each SNP with a minor allele frequency larger than 1%.  As we are not allowed to post the data online, we simulated similar data that we use in this demonstration. All of the data and scripts that we used in this demonstration can be found here (https://github.com/bradverhulst/gwsem/tree/master/gwsemOneFacExample).
 
 
