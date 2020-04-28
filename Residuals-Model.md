@@ -2,9 +2,122 @@
 
 NOTE: THIS PAGE IS UNDER HEAVY REVISION AND THE INFORMATION MAY BE SEVERELY OUT OF DATE.
 
+The Residuals GWAS Model is a variant of the [One Factor GWAS Model](https://github.com/bradverhulst/gwsem/wiki/One-Factor-Model) where the SNP directly predicts one or more of the item-specific residuals, after accounting for the latent variable.  The Figure above presents a schematic representation of the Residuals Model. Importantly, the same identification requirements are the same as the one factor GW-SEM model above. The notable difference is that the individual items are regressed on each SNP (&gamma;<sub>k</sub>). The residuals model allows researchers to regress a SNP on the residuals of the items that contribute to a latent factor. It is also possible to fit the residuals model so that the latent factor and a subset of the items are regressed on the SNPs. If you do this, in order to identify the SEM it is only possible to regress a subset of the items and the latent factor on the SNP or the model will not be identified. 
+
+In the Figure below , the latent factor (F1) is the latent factor, and the observed items (xk) are indicators of the latent factor. The association between the latent factor and the observed indicators are estimated by the factor loadings (λk). The residual variances (δk) indicate the remaining variance in (xk) that is not shared with the latent factor. The regression of the observed items on the SNP (for all SNPs in the analysis) is depicted by (γk). 
+
 ![A schematic depiction of the Residuals Model](https://github.com/bradverhulst/gwsem/blob/master/exampleFigs/resid.jpg)
 
-The Residuals Model is an extension of the [One Factor Model](https://github.com/bradverhulst/gwsem/wiki/One-Factor-Model) where the SNP directly predicts one or more of the item-specific residuals, after accounting for the latent variable.  The Figure above presents a schematic representation of the Residuals Model. Importantly, the same identification requirements are the same as the one factor GW-SEM model above. The notable difference is that the individual items are regressed on each SNP (&gamma;<sub>k</sub>). The residuals model allows researchers to regress a SNP on the residuals of the items that contribute to a latent factor. It is also possible to fit the residuals model so that the latent factor and a subset of the items are regressed on the SNPs. If you do this, in order to identify the SEM it is only possible to regress a subset of the items and the latent factor on the SNP or the model will not be identified. The model is still identified if all of the item residuals are regressed on the SNPs, but the latent factor is not. The syntax to fit the residuals model is:
+## Example
+
+To demonstrate how to use the Residuals model function, we use the same simulated data that we used for the one factor GWAS model example. Specifically, we simulated data for 25,000 individuals with of 10,000 SNPs, three correlated items and 6 covariates (that are a proxy for age, sex, ancestry principle components or other confounds). The simulated data are loosely based upon the data used in the demonstration of Pritikin et al (under review). In the paper, we examined the association a latent substance use frequency variable that used tobacco, cannabis, and alcohol as indicators. The latent variable was regressed on each SNP with a minor allele frequency larger than 1%. All of the data and scripts that we used in this demonstration can be found here (https://github.com/bradverhulst/gwsem/tree/master/gwsemOneFacExample).
+
+
+## Running the One-Factor Residuals GWAS
+
+**Note: Many of these steps are similar to those that you would take to run the One Factor GWAS.**
+
+The first step is opening R and loading the GW-SEM package into the R computing environment (which will also load all of the dependencies, such as OpenMx), which can be achieved by using the command below:
+
+```ruby
+require(gwsem)
+```
+
+The next step is to load the phenotypic data. This will include any items that define the latent variable or necessary covariates that you will include in the analysis, such as age, sex, or ancestry principle components. Once the phenotypic data has been loaded, it is advisable to make sure the data has been loaded properly. This can be done in a number of ways. For example, you can use the head command to inspect the first few lines of data, look at the means and variances, construct tables of ordinal variables, etc.  If your data didn't load properly, it will likely cause problems for the analysis and for the interpretation of the results.
+
+```ruby
+phenoData <- read.table("phenoData.txt", header=TRUE)
+head(phenoData)
+```
+
+Once the data is loaded into R, you can recode the data, transform it, and tell R if we have ordinal or binary indicators using mxFactor(). The data for this example are simulated and continuous, and therefore, we will not be doing anything now, but if you would like to chop the indicators up into binary or ordinal variables, this would be when you would do it.
+
+
+After you are satisfied the data is in the appropriate shape we can build a one factor GWAS model with the following command: 
+
+```ruby
+                                                                                       # You must tell GW-SEM:
+addFacRes <- buildOneFacRes(phenoData,                                                 # what the data object is (which you read in above)
+                     c("tobacco", "cannabis", "alcohol"),                              # what the items of the latent factor are
+                     covariates=c('pc1','pc2','pc3','pc4','pc5'),                      # what covariates that you want to include in the analysis
+                     fitfun = "WLS")                                                   # and the fit function that you would like to use (WLS is much faster than ML)
+
+```
+
+You can take this object (addFacRes) which is technically an OpenMx model, and simply fit it using mxRun() 
+
+```ruby
+addFacResFit <- mxRun(addFacRes)
+summary(addFacFit)
+```
+
+This is strongly advised, as it is a great time to test whether the model is being specified the way you want it to be and that you are not getting unrealistic estimates.
+
+Provided that the model looks reasonable, you can plug the model that you have built into the GWAS function using the command below:
+
+```ruby
+GWAS(model = addFacRes,                                                                 # what model object you would like to fit
+	snpData = 'example.pgen',                                                        # that path to the snpData file.
+	out="FacRes.log",                                                                # the file that you would like to save the full results into
+	SNP=1:200)                                                                       # the index of the snps (how many) you would like to fit
+```
+### HERE 
+
+
+**Note about the snpData argument:** The path to your snpData will likely include switching to a different directory (as you will likely do your analysis in a different folder than your SNP data). All you need to do is point to the data using relative paths. Further, it is able to take plink bed/bim/fam or pgen/psam/pvar data or bgen data (oxford format)
+
+**Note about the SNP argument:** This can be used to run a limited number of SNP (i.e. not the whole snp file). This is particularly useful if you would like to run chop up a chr into several parts without cutting you actual genotype data into separate files.
+
+While GWAS function will take a while and frequently be done on a computing cluster, it is very useful to run a few SNPs (say 10 or 50) in an interactive mode to make sure that: all of your relative file paths to the genotypes are correct, the model is taking a reasonable amount of time (i.e. 1-2 seconds/snp), the SNPs are giving sensible estimates, etc., as the results from a few SNPs can often tell you if there is a problem and that you are running a nonsensical model. 
+
+While most computing clusters have unique queue submission systems (and I would strongly advise you to run GWAS on a computing cluster), the R script that you provide will typically be similar to the one below:
+
+```ruby
+require(gwsem)
+
+phenoData <- read.table("phenoData.txt", header=TRUE)
+head(phenoData)
+
+addFac <- buildOneFac(phenoData = phenoData,                                         # what the data object is (which you read in above)
+                     itemNames = c("tobacco", "cannabis", "alcohol"),                # what the items of the latent factor are
+                     covariates=c('pc1','pc2','pc3','pc4','pc5'),                    # what covariates that you want to include in the analysis
+                     fitfun = "WLS")                                                 # and the fit function that you would like to use (WLS is much faster than ML)
+
+GWAS(model = addFac,                                                                 # what model object you would like to fit
+	snpData = 'example.pgen',                                                        # that path to the snpData file.
+	out="latFac.log",                                                                # the file that you would like to save the full results into
+	SNP=1:200)                                                                       # the index of the snps (how many) you would like to fit
+```
+
+The next step is to read the results into R. The output from the GWAS function contains all of the estimates and standard errors for all parameters in the model (for each SNP), as well as other general model fitting information.  While you are unlikely to want to read all of this output into R, it is useful to do this on a small test GWAS analysis to ensure that you are getting reasonable results and to familiarize yourself with what is information is available after the analyses, in case you need to explore a specific parameter or model in more detail. This can be done using the command below:  
+
+```ruby
+FullResult <- read.delim("latFac.log")
+```
+
+More likely, you are going to want to read the results into R for SNP regression coefficients. This function takes takes two arguments: the path to the data and the column in the results file for the parameter that you want to examine.
+
+```ruby
+succinct <- loadResults(path = "latFac.log", focus =  "snp_to_F")
+```
+
+We can then construct a Manhattan plot using the GW-SEM plot() function. 
+
+```ruby
+plot(succinct)
+```
+
+The loadResults() function formats the summary statistics from the analyses so that the data object can be seamlessly used by qqman, LDhub, and other post GWAS processing software.
+
+
+# Additional considerations: 
+
+
+
+
+
+
+The model is still identified if all of the item residuals are regressed on the SNPs, but the latent factor is not. The syntax to fit the residuals model is:
 
 buildOneFacRes(phenoData, itemNames, factor = F, res = itemNames, covariates=NULL, ..., fitfun = c("WLS","ML"), minMAF=0.01, modelType=c('RAM','LISREL'))
 
