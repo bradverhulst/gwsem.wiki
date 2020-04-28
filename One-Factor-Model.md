@@ -17,9 +17,7 @@ To demonstrate how to use these function, we use simulated data for a one factor
 
 
 ```ruby
-require 'redcarpet'
-markdown = Redcarpet.new("Hello World!")
-puts markdown.to_html
+library(gwsem)
 ```
 
 library(gwsem)
