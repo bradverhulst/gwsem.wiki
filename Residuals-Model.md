@@ -117,7 +117,7 @@ The loadResults() function formats the summary statistics from the analyses so t
 
 # Additional considerations regarding the syntax: 
 
-buildOneFacRes(phenoData, itemNames, factor = F, res = itemNames, covariates=NULL, ..., fitfun = c("WLS","ML"), minMAF=0.01, modelType=c('RAM','LISREL'))
+buildOneFacRes(phenoData, itemNames, factor = F, res = itemNames, covariates=NULL, ..., fitfun = c("WLS","ML"), minMAF=0.01, gxe = NULL, exogenous = NA)
 
 **phenoData:** the file pathway for the phenotypic data (e.g. "myData.txt" or "phenotype/myData.txt"). This data file can include more variables than those included in the analysis, but GW-SEM will only utilize the items/covariates that are specified. (The dangers of very large dataset is that they can take a long time to load and can take up space in the R environment. This should not affect processing speed for the GWAS analysis, but can create headaches for pre-processing).
 
@@ -132,8 +132,6 @@ buildOneFacRes(phenoData, itemNames, factor = F, res = itemNames, covariates=NUL
 **fitfun:** The fitfun argument specifies which fit function should be used in evaluating the GWAS model. Users may choose between the relatively rapid "WLS", or the slower but asymptotically optimal "ML". In many cases the the differences between the fit functions is trivial and the faster "WLS" option should be used, but in some situations the differences can be quite meaningful (such as when data are Missing at Random - MAR).
 
 **minMAF:** The minimum valid minor allele frequency (MAF). Large differences between the variances of two variables in the same model can cause optimization failures that invalidate the model. Further, very small minor allele frequencies are more affected by outliers or influential observations. Accordingly, users can specify the minimum allowable MAF. The default value is MAF > .01. Users may also wish to filter out small MAF alleles from their genotype files in other software programs, such as PLINK.
-
-**modelType:** GW-SEM models can be specified using either 'RAM' or 'LISREL' algebras. The use of these two interrelated algebraic formulations of SEM specifications provides additional structure to the model specification, reduces unintentional specification errors, and standardizes the model for the GWAS.
 
 ## Running the GWAS
 
