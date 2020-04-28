@@ -38,17 +38,15 @@ After you are satisfied the data is in the appropriate shape we can build a one 
 ```ruby
                                                                                        # You must tell GW-SEM:
 addFacRes <- buildOneFacRes(phenoData,                                                 # what the data object is (which you read in above)
-                     itemNames = c("tobacco", "cannabis", "alcohol"),                              # what the items of the latent factor are
-                     res = c("tobacco", "cannabis", "alcohol"),                              # the items you want to regress onto the SNP (the default is all of the items)
-                     factor = F,
+                     itemNames = c("tobacco", "cannabis", "alcohol"),                  # what the items of the latent factor are
+                     res = c("tobacco", "cannabis", "alcohol"),                        # the items you want to regress onto the SNP (the default is all of the items)
+                     factor = F,                                                       # factor is set to F by default
                      covariates=c('pc1','pc2','pc3','pc4','pc5'),                      # what covariates that you want to include in the analysis
                      fitfun = "WLS")                                                   # and the fit function that you would like to use (WLS is much faster than ML)
 
 ```
 
-**Note about regressing the latent factor and SOME of the items on the SNPs:** The path to your snpData will likely include switching to a different directory (as you will likely do your analysis in a different folder than your SNP data). All you need to do is point to the data using relative paths. Further, it is able to take plink bed/bim/fam or pgen/psam/pvar data or bgen data (oxford format)
-
-
+**Note about regressing the latent factor and SOME of the items on the SNPs:** The model is not identified if both the latent variable and all of the items are simultaneously regressed on the SNP. In some cases, however, it may be important to understand the effect of the SNP on both the latent factor and the items. In such cases, you must remove at least path from the SNP to the item residuals, and then it is possible to toggle the _factor_ argument from FALSE to TRUE.
 
 You can take this object (addFacRes) which is technically an OpenMx model, and simply fit it using mxRun() 
 
@@ -56,7 +54,6 @@ You can take this object (addFacRes) which is technically an OpenMx model, and s
 addFacResFit <- mxRun(addFacRes)
 summary(addFacFit)
 ```
-
 This is strongly advised, as it is a great time to test whether the model is being specified the way you want it to be and that you are not getting unrealistic estimates.
 
 Provided that the model looks reasonable, you can plug the model that you have built into the GWAS function using the command below:
@@ -67,11 +64,6 @@ GWAS(model = addFacRes,                                                         
 	out="FacRes.log",                                                                # the file that you would like to save the full results into
 	SNP=1:200)                                                                       # the index of the snps (how many) you would like to fit
 ```
-### HERE 
-
-
-
-**Note about the SNP argument:** This can be used to run a limited number of SNP (i.e. not the whole snp file). This is particularly useful if you would like to run chop up a chr into several parts without cutting you actual genotype data into separate files.
 
 While GWAS function will take a while and frequently be done on a computing cluster, it is very useful to run a few SNPs (say 10 or 50) in an interactive mode to make sure that: all of your relative file paths to the genotypes are correct, the model is taking a reasonable amount of time (i.e. 1-2 seconds/snp), the SNPs are giving sensible estimates, etc., as the results from a few SNPs can often tell you if there is a problem and that you are running a nonsensical model. 
 
@@ -83,12 +75,12 @@ require(gwsem)
 phenoData <- read.table("phenoData.txt", header=TRUE)
 head(phenoData)
 
-addFac <- buildOneFac(phenoData = phenoData,                                         # what the data object is (which you read in above)
-                     itemNames = c("tobacco", "cannabis", "alcohol"),                # what the items of the latent factor are
-                     covariates=c('pc1','pc2','pc3','pc4','pc5'),                    # what covariates that you want to include in the analysis
-                     fitfun = "WLS")                                                 # and the fit function that you would like to use (WLS is much faster than ML)
+addFacRes <- buildOneFacRes(phenoData,                                                 # what the data object is (which you read in above)
+                     c("tobacco", "cannabis", "alcohol"),                              # what the items of the latent factor are
+                     covariates=c('pc1','pc2','pc3','pc4','pc5'),                      # what covariates that you want to include in the analysis
+                     fitfun = "WLS")                                                   # and the fit function that you would like to use (WLS is much faster than ML)
 
-GWAS(model = addFac,                                                                 # what model object you would like to fit
+GWAS(model = addFacRes,                                                                 # what model object you would like to fit
 	snpData = 'example.pgen',                                                        # that path to the snpData file.
 	out="latFac.log",                                                                # the file that you would like to save the full results into
 	SNP=1:200)                                                                       # the index of the snps (how many) you would like to fit
@@ -102,27 +94,26 @@ FullResult <- read.delim("latFac.log")
 
 More likely, you are going to want to read the results into R for SNP regression coefficients. This function takes takes two arguments: the path to the data and the column in the results file for the parameter that you want to examine.
 
-```ruby
-succinct <- loadResults(path = "latFac.log", focus =  "snp_to_F")
-```
+Now that we have run the residual's model, we have multiple parameters that we want to load into R (Three in this case). The function to do this is the same as for one parameter, but you need to do it three times (once for each parameter of interest). This gives several R objects.
+
+succinctTob <- loadResults(path = "facRes.log", focus =  "snp_to_tobacco")
+succinctCan <- loadResults(path = "facRes.log", focus =  "snp_to_cannabis")
+succinctAlc <- loadResults(path = "facRes.log", focus =  "snp_to_alcohol")
+
+# Now we can plot all the residual manhattan plots
 
 We can then construct a Manhattan plot using the GW-SEM plot() function. 
 
 ```ruby
-plot(succinct)
+plot(succinctTob)
+plot(succinctCan)
+plot(succinctAlc)
 ```
 
 The loadResults() function formats the summary statistics from the analyses so that the data object can be seamlessly used by qqman, LDhub, and other post GWAS processing software.
 
 
-# Additional considerations: 
-
-
-
-
-
-
-The model is still identified if all of the item residuals are regressed on the SNPs, but the latent factor is not. The syntax to fit the residuals model is:
+# Additional considerations regarding the syntax: 
 
 buildOneFacRes(phenoData, itemNames, factor = F, res = itemNames, covariates=NULL, ..., fitfun = c("WLS","ML"), minMAF=0.01, modelType=c('RAM','LISREL'))
 
