@@ -96,9 +96,11 @@ More likely, you are going to want to read the results into R for SNP regression
 
 Now that we have run the residual's model, we have multiple parameters that we want to load into R (Three in this case). The function to do this is the same as for one parameter, but you need to do it three times (once for each parameter of interest). This gives several R objects.
 
+```ruby
 succinctTob <- loadResults(path = "facRes.log", focus =  "snp_to_tobacco")
 succinctCan <- loadResults(path = "facRes.log", focus =  "snp_to_cannabis")
 succinctAlc <- loadResults(path = "facRes.log", focus =  "snp_to_alcohol")
+```
 
 # Now we can plot all the residual manhattan plots
 
