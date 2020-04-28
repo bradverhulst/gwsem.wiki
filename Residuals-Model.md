@@ -38,11 +38,17 @@ After you are satisfied the data is in the appropriate shape we can build a one 
 ```ruby
                                                                                        # You must tell GW-SEM:
 addFacRes <- buildOneFacRes(phenoData,                                                 # what the data object is (which you read in above)
-                     c("tobacco", "cannabis", "alcohol"),                              # what the items of the latent factor are
+                     itemNames = c("tobacco", "cannabis", "alcohol"),                              # what the items of the latent factor are
+                     res = c("tobacco", "cannabis", "alcohol"),                              # the items you want to regress onto the SNP (the default is all of the items)
+                     factor = F,
                      covariates=c('pc1','pc2','pc3','pc4','pc5'),                      # what covariates that you want to include in the analysis
                      fitfun = "WLS")                                                   # and the fit function that you would like to use (WLS is much faster than ML)
 
 ```
+
+**Note about regressing the latent factor and SOME of the items on the SNPs:** The path to your snpData will likely include switching to a different directory (as you will likely do your analysis in a different folder than your SNP data). All you need to do is point to the data using relative paths. Further, it is able to take plink bed/bim/fam or pgen/psam/pvar data or bgen data (oxford format)
+
+
 
 You can take this object (addFacRes) which is technically an OpenMx model, and simply fit it using mxRun() 
 
@@ -64,7 +70,6 @@ GWAS(model = addFacRes,                                                         
 ### HERE 
 
 
-**Note about the snpData argument:** The path to your snpData will likely include switching to a different directory (as you will likely do your analysis in a different folder than your SNP data). All you need to do is point to the data using relative paths. Further, it is able to take plink bed/bim/fam or pgen/psam/pvar data or bgen data (oxford format)
 
 **Note about the SNP argument:** This can be used to run a limited number of SNP (i.e. not the whole snp file). This is particularly useful if you would like to run chop up a chr into several parts without cutting you actual genotype data into separate files.
 
