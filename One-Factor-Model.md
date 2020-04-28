@@ -15,30 +15,34 @@ In the Figure below , the latent factor (F<sub>1</sub>) is the underlying (unmea
 ## Example
 To demonstrate how to use these function, we use simulated data for a one factor GWAS model with 25,000 individuals consisting of 10,000 SNPs, three correlated items and 6 covariates (that are a proxy for age, sex, ancestry principle components or other confounds). The simulated data are loosely based upon the data used in the demonstration of Pritikin et al (under review). In the paper, we examined the association a latent substance use frequency variable that used tobacco, cannabis, and alcohol as indicators.  The latent variable was regressed on each SNP with a minor allele frequency larger than 1%.  As we are not allowed to post the data online, we simulated similar data that we use in this demonstration. All of the data and scripts that we used in this demonstration can be found here (https://github.com/bradverhulst/gwsem/tree/master/gwsemOneFacExample).
 
+## Running the One-Factor GWAS
+
+The first step is opening R and loading the GW-SEM package into the R computing environment (which will also load all of the dependencies, such as OpenMx), which can be achieved by using the command below:
 
 ```ruby
-library(gwsem)
+require(gwsem)
 ```
 
-library(gwsem)
+The next step is to load the phenotypic data. This will include any items that define the latent variable or necessary covariates that you will include in the analysis, such as age, sex, or ancestry principle components. Once the phenotypic data has been loaded, it is advisable to make sure the data has been loaded properly. This can be done in a number of ways. For example, you can use the head command to inspect the first few lines of data, look at the means and variances, construct tables of ordinal variables, etc.  If your data didn't load properly, it will likely cause problems for the analysis and for the interpretation of the results.
 
-# Read the phenotype data into R and look at the data
+```ruby
 phenoData <- read.table("phenoData.txt", header=TRUE)
 head(phenoData)
+```
 
-# This would be a great time to recode the data, transform it, and tell R if we have ordinal or binary indicators using mxFactor()
-# The data for this example are simulated and continuous, and therefore, we will not be doing anything now, but if you would like 
-# to chop the indicators up into binary or ordinal variables, this would be a great time to do it.
+Once the data is loaded into R, you can recode the data, transform it, and tell R if we have ordinal or binary indicators using mxFactor(). The data for this example are simulated and continuous, and therefore, we will not be doing anything now, but if you would like to chop the indicators up into binary or ordinal variables, this would be when you would do it.
 
 
-# The first thing that we would want to do is build a general model. 
-# This model takes a series of arguments: 
+After you are satisfied the data is in the appropriate shape we can build a one factor GWAS model with the following command: 
 
+```ruby
                                                                                      # You must tell GW-SEM:
 addFac <- buildOneFac(phenoData = phenoData,                                         # what the data object is (which you read in above)
                      itemNames = c("tobacco", "cannabis", "alcohol"),                # what the items of the latent factor are
                      covariates=c('pc1','pc2','pc3','pc4','pc5'),                    # what covariates that you want to include in the analysis
                      fitfun = "WLS")                                                 # and the fit function that you would like to use (WLS is much faster than ML)
+
+```
 
 # You can take this object (addFac) which is technically an OpenMx model, and simply fit it using mxRun() 
 addFacFit <- mxRun(addFac)
