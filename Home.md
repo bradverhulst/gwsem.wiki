@@ -1,3 +1,6 @@
 Welcome to the GW-SEM wiki!
 
-GW-SEM is a software package that allows users to conduct a variety of structural equation models on a genome-wide basis.
+GW-SEM is a computationally efficient, flexible and accessible algorithm to conduct multivariate genome-wide association studies within a structural equation modeling framework.  In the current release of GW-SEM, we have enhanced the computational efficiency of the algorithm, allowing users to select a fit function that is appropriate for their analyses, expanded compatibility with standard genomic data formats, and formatted the output to be read seamlessly into other standard post-GWAS processing software, and streamlining the requirements for user's to specify custom GWAS models. 
+
+GW-SEM analyses provide substantially deeper insights into the underlying genomic pathway than is possible with standard GWAS methods.
+
