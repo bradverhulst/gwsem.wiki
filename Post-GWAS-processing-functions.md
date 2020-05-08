@@ -1,8 +1,10 @@
 # Post-GWAS processing functions
 
-GWAS analyses produce an enormous amount of results, and it can be daunting to wade through them.  To help simplify the post-analytical processing of the analyses, on this page we will present several useful tips for collating the results into objects that can be used by other common Post GWAS processing applications.
+GWAS analyses produce an enormous amount of results, and it can be daunting to wade through them.  
+Many post-processing functions that GWAS analysts frequently use after conducting a standard GWAS are excellent.  Rather than re-invent the wheel, GW-SEM will format its output to make it trivially easy to integrate into several common Post-GWAS processing functions. To help simplify the post-analytical processing of the analyses, on this page we will present several useful tips for collating the results into objects that can be used by other common Post GWAS processing applications.
 
-## Reading Data into R
+*** 
+## Reading Summary Statistics into R
 
 Because we are working with several chromosomes, which we typically analyze independently, and we can further chop into sub-sections of the chromosomes, we have several log files for each chromosome. My preference is to index the results across chromosomes using numbers, and along chromosomes using letters. Specifically, by using the _**snp**_ argument in the _**GWAS**_ function, it is possible to run a subset of SNP from a chromosome.  For example, if there were 275,321 SNPs on Chromosome 1,  294,693 SNPs on Chromosome 2, and 212,164 SNPs on Chromosome 3, you might want to run the analyses in batches of 100,000 SNPs plus a remainder. For chromosome 1, this would mean the results for SNPs 1 to 100000 would be in fac1a.log, SNPs 100001 to 200000 would be in fac1b.log, and SNPs 200001 to 275,321 would be in fac1b.log (with similar results for the other chromosomes).
 
@@ -43,6 +45,7 @@ res <- loadResults(c(c1, c2, c3, c4, c5, c6, c7, c8, c9, c10,
 
 At this point we can combine the data from each chromosome into a single object, plot the data, write it to an external file, or use it as input for other post analytical GWAS analyses.
 
+*** 
 ## Constructing a Manhattan Plot
 
 Manhattan plots are one of the most common methods for presenting GWAS results.  While we have built a natural plotting function into GW-SEM the piggy-backs off of _**qqman**_, it is quite simple to construct a Manhattan plot in _**qqman**_ directly using the code below. Rather than plot the results into an graphics device, the code below constructs the plot in an external PDF document (which I find easier to work with when constructing figures for manuscripts).
@@ -55,39 +58,17 @@ manhattan(conFac, p = "P", ylim = c(0,20))
 dev.off()
 ```
 
+*** 
 ## LDhub
 
-Many post-processing functions that GWAS analysts frequently use after conducting a standard GWAS are excellent.  Rather than re-invent the wheel, GW-SEM will format its output to make it trivially easy to integrate into several common Post-GWAS processing functions. 
+A common post-analytical step in many GWAS is to estimate the SNP heritability from the summary statistics.  GW-SEM simplifies this process, such that when summary statistics are read into R with the _**loadResults**_ function, they are in the form that is required by [LD Hub](http://ldsc.broadinstitute.org), or a [local LD score regression analysis](https://github.com/bulik/ldsc).  All that users need to do is to write the results object to an external file.
 
-When summary statistics are read into R with the _**loadResults**_ function, they are in the form that is required by LDhub, or a local LD score regression analysis.  All that users need to do is to write the results object to an external file.
+***
+## LocusZoom 
 
+Once a region of interest has been identified, it is often useful to plot the relevant SNPs in the region, along with the information about the extent of linkage disequilibrium (LD) between the lead SNP and other SNPs in the region, recombination rates in the region, and known genes that are proximate to the lead SNP. [LocusZoom](http://locuszoom.org) provides an outstanding resource to efficiently construct and annotate these plots.
 
-
-Initially we will be focusing on integrating with the following post-processing software programs:
-
-
-
-LDhub & LDSC (CITE)
-LocusZoom (CITE)
-
-In the near future we would like to integrate with:
-FUMA (CITE)
-MAGMA (CITE)
-
-After these have been settled, we will begin integrating with:
-DistMix (CITE)
+*** 
 
 If you have suggestions or requests for software integration, please contact us and we will see what we can do (But be aware that the software is still under development and we may not be able to get to the request immediately).
-
-## qqman
-
-
-## LDhub & LDSC (CITE)
-
-
-## LocusZoom (CITE)
-
-## FUMA (CITE)
-
-## MAGMA (CITE)
 
