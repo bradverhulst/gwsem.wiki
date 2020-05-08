@@ -1,7 +1,3 @@
-Welcome to the GW-SEM wiki!
-
-***
-
 The GW-SEM wiki is designed to demonstrate how to use the relevant functions to conduct GWAS analyses.  Because GWAS data cannot be easily shared on the internet, the demonstrations use simulated data.  In some cases, the data is loosely based on the analyses that we conducted for the publication. To keep files sizes manageable, the demonstrations consist of 6,000 "individuals" and 2,000 SNPs.  While we know that this is a laughably small sample for a real GWAS study, it works well for demonstrating how the functions work.  Suggestions for analyzing real data are made throughout the tutorial to help bridge the gap between didactic and practical applications. 
 
 ***
